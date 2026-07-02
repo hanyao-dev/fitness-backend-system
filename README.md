@@ -1,18 +1,6 @@
-# Fitness Backend System
+# Fitness Management System
 
-![Java 17](https://img.shields.io/badge/Java-17-orange?style=flat-square)
-![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3-brightgreen?style=flat-square)
-![JWT](https://img.shields.io/badge/Auth-JWT-blue?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
-![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square)
-
-## Project Overview
-
-Fitness Backend System is a production-style Spring Boot REST API for user authentication and fitness workout tracking.
-
-The goal of this project is to demonstrate practical backend engineering skills beyond simple CRUD, including layered architecture, JWT-based authentication, Spring Security configuration, database persistence, integration testing, Docker-based local infrastructure, and deployment-ready project structure.
-
-This backend is designed as a portfolio project that reflects real-world API development practices: secured endpoints, DTO-based request and response models, global exception handling, password encryption, and test coverage for authentication and protected workout flows.
+Production-style Spring Boot REST API backend for authentication and workout tracking.
 
 ## Tech Stack
 

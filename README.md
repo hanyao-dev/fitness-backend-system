@@ -1,18 +1,35 @@
-# Fitness Management System
+# Fitness Backend System
 
-Production-style Spring Boot REST API backend for authentication and workout tracking.
+![Java 17](https://img.shields.io/badge/Java-17-orange?style=flat-square)
+![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3-brightgreen?style=flat-square)
+![JWT](https://img.shields.io/badge/Auth-JWT-blue?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square)
+
+## Project Overview
+
+Fitness Backend System is a production-style Spring Boot REST API for user authentication and fitness workout tracking.
+
+The goal of this project is to demonstrate practical backend engineering skills beyond simple CRUD, including layered architecture, JWT-based authentication, Spring Security configuration, database persistence, integration testing, Docker-based local infrastructure, and deployment-ready project structure.
+
+This backend is designed as a portfolio project that reflects real-world API development practices: secured endpoints, DTO-based request and response models, global exception handling, password encryption, and test coverage for authentication and protected workout flows.
 
 ## Tech Stack
 
-- Java 17+
+- Java 17
 - Spring Boot 3
 - Spring Web
-- Spring Data JPA
 - Spring Security
 - JWT
+- BCrypt
+- Spring Data JPA
 - MySQL
 - Maven
 - Docker Compose
+- JUnit 5
+- Spring Boot Test
+- H2 test database
+- GitHub
 
 ## Architecture
 
@@ -22,20 +39,21 @@ flowchart TD
     Controller --> Service["Service Layer"]
     Service --> Repository["Repository Layer"]
     Repository --> Database[("MySQL Database")]
+
     Security["JWT Authentication Filter"] --> Controller
-    Service --> SecurityService["JWT + BCrypt Services"]
+    Service --> AuthService["JWT + BCrypt Services"]
 ```
 
 ```text
 src/main/java/com/fitness/management
-├── config        # Security and global exception handling
-├── controller    # REST API endpoints
-├── dto           # Request and response models
-├── exception     # Domain exceptions
-├── model         # JPA entities
-├── repository    # Spring Data JPA repositories
-├── security      # JWT generation and request filtering
-└── service       # Business logic
++-- config        # Security configuration and global exception handling
++-- controller    # REST API endpoints
++-- dto           # Request and response models
++-- exception     # Domain-specific exceptions
++-- model         # JPA entities
++-- repository    # Spring Data JPA repositories
++-- security      # JWT generation and request filtering
++-- service       # Business logic
 ```
 
 ## Database Design
@@ -69,33 +87,20 @@ erDiagram
     }
 ```
 
-## Run Locally
+## Features
 
-Start MySQL:
-
-```bash
-docker compose up -d
-```
-
-Run tests:
-
-```bash
-mvn test
-```
-
-Run the backend:
-
-```bash
-mvn spring-boot:run
-```
-
-The service starts on `http://localhost:8080`.
-
-For production-like usage, set a strong JWT secret:
-
-```powershell
-$env:JWT_SECRET="replace-with-a-long-random-secret-at-least-32-characters"
-```
+- User registration
+- User login
+- JWT authentication
+- Password encryption with BCrypt
+- Protected APIs
+- Workout CRUD
+- Layered architecture
+- RESTful API design
+- Global exception handling
+- DTO pattern
+- Docker support
+- Integration testing
 
 ## API Endpoints
 
@@ -130,7 +135,7 @@ Content-Type: application/json
 }
 ```
 
-Example auth response:
+Example response:
 
 ```json
 {
@@ -151,9 +156,9 @@ GET /user/me
 Authorization: Bearer <jwt-token>
 ```
 
-### Workout
+### Workouts
 
-Protected workout endpoints require:
+All workout endpoints require authentication:
 
 ```http
 Authorization: Bearer <jwt-token>
@@ -188,18 +193,103 @@ Authorization: Bearer <jwt-token>
 }
 ```
 
-#### Other Workout APIs
+#### Workout CRUD
 
-- `GET /workouts`
-- `GET /workouts/{id}`
-- `PUT /workouts/{id}`
-- `DELETE /workouts/{id}`
+```http
+GET /workouts
+GET /workouts/{id}
+PUT /workouts/{id}
+DELETE /workouts/{id}
+```
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/<your-username>/fitness-backend-system.git
+cd fitness-backend-system
+```
+
+Start MySQL with Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+Run tests:
+
+```bash
+mvn test
+```
+
+Run the backend:
+
+```bash
+mvn spring-boot:run
+```
+
+The API starts on:
+
+```text
+http://localhost:8080
+```
+
+For production-like local usage, set a strong JWT secret:
+
+```powershell
+$env:JWT_SECRET="replace-with-a-long-random-secret-at-least-32-characters"
+```
 
 ## Testing
 
-The test suite uses H2 in MySQL compatibility mode and covers:
+The test suite uses JUnit 5, Spring Boot Test, and H2 in MySQL compatibility mode.
+
+Covered flows include:
 
 - User registration and JWT response
 - Duplicate username conflict handling
 - Protected profile access
 - Authenticated workout create, update, list, and delete flow
+
+Run the test suite:
+
+```bash
+mvn test
+```
+
+## Roadmap
+
+### Completed
+
+- JWT Authentication
+- Spring Security
+- Workout CRUD
+- Docker Compose
+- Integration Testing
+
+### In Progress
+
+- Swagger / OpenAPI
+- Validation Enhancement
+- API Documentation
+
+### Planned
+
+- Refresh Token
+- Role-Based Authorization
+- Redis Cache
+- GitHub Actions CI
+- Cloud Deployment
+- Monitoring
+- Rate Limiting
+
+## Why This Project
+
+This project was built to demonstrate backend development skills commonly expected in software engineering roles: API design, authentication, security, persistence, testing, environment setup, and clean project organization.
+
+It focuses on realistic backend concerns rather than only basic CRUD operations, making it suitable as a resume and portfolio project for Java backend development.
+
+## Author
+
+Ricky

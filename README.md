@@ -1,7 +1,18 @@
 # Fitness Management System
 
 Production-style Spring Boot REST API backend for authentication and workout tracking.
+## Overview
 
+Fitness Management System is a production-style backend project
+designed to simulate how a real fitness platform works.
+
+The goal of this project is not only to implement CRUD APIs,
+but also to practice scalable backend architecture,
+authentication, testing,
+and production-ready development workflow.
+
+This project follows industry best practices
+used in modern Spring Boot applications.
 ## Tech Stack
 
 - Java 17+

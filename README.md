@@ -1,283 +1,232 @@
-# Fitness Management System
+# 🏋️ Fitness Management System
 
-Production-style Spring Boot REST API backend for authentication and workout tracking.
+> A production-style Spring Boot REST API for fitness management with JWT authentication, MySQL, Docker, and Spring Security.
 
-## Tech Stack
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-green)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT-success)
+![MySQL](https://img.shields.io/badge/MySQL-8-blue)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-- Java 17
-- Spring Boot 3
-- Spring Web
+---
+
+## 📖 Overview
+
+Fitness Management System is a backend REST API built with Spring Boot.
+
+The project demonstrates modern backend development practices including:
+
+- JWT Authentication
+- RESTful API Design
 - Spring Security
-- JWT
-- BCrypt
 - Spring Data JPA
 - MySQL
-- Maven
-- Docker Compose
-- JUnit 5
-- Spring Boot Test
-- H2 test database
-- GitHub
+- Docker
+- Layered Architecture
 
-## Architecture
+This project is continuously improved as part of my backend engineering portfolio.
 
-```mermaid
-flowchart TD
-    Client["Client / API Consumer"] --> Controller["Controller Layer"]
-    Controller --> Service["Service Layer"]
-    Service --> Repository["Repository Layer"]
-    Repository --> Database[("MySQL Database")]
+---
 
-    Security["JWT Authentication Filter"] --> Controller
-    Service --> AuthService["JWT + BCrypt Services"]
-```
+# ✨ Features
 
-```text
-src/main/java/com/fitness/management
-+-- config        # Security configuration and global exception handling
-+-- controller    # REST API endpoints
-+-- dto           # Request and response models
-+-- exception     # Domain-specific exceptions
-+-- model         # JPA entities
-+-- repository    # Spring Data JPA repositories
-+-- security      # JWT generation and request filtering
-+-- service       # Business logic
-```
+### Authentication
 
-## Database Design
-
-```mermaid
-erDiagram
-    users ||--o{ workout_logs : owns
-    workout_logs ||--o{ workout_details : contains
-
-    users {
-        bigint id PK
-        varchar username UK
-        varchar email UK
-        varchar password
-    }
-
-    workout_logs {
-        bigint id PK
-        date date
-        varchar type
-        bigint user_id FK
-    }
-
-    workout_details {
-        bigint id PK
-        varchar name
-        int sets
-        int reps
-        decimal weight
-        bigint workout_log_id FK
-    }
-```
-
-## Features
-
-- User registration
-- User login
-- JWT authentication
-- Password encryption with BCrypt
-- Protected APIs
-- Workout CRUD
-- Layered architecture
-- RESTful API design
-- Global exception handling
-- DTO pattern
-- Docker support
-- Integration testing
-
-## API Endpoints
-
-### Auth
-
-#### Register
-
-```http
-POST /auth/register
-Content-Type: application/json
-```
-
-```json
-{
-  "username": "ricky",
-  "email": "ricky@example.com",
-  "password": "password123"
-}
-```
-
-#### Login
-
-```http
-POST /auth/login
-Content-Type: application/json
-```
-
-```json
-{
-  "usernameOrEmail": "ricky",
-  "password": "password123"
-}
-```
-
-Example response:
-
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "tokenType": "Bearer",
-  "user": {
-    "id": 1,
-    "username": "ricky",
-    "email": "ricky@example.com"
-  }
-}
-```
+- User Registration
+- User Login
+- JWT Token Authentication
+- BCrypt Password Encryption
 
 ### User
 
-```http
-GET /user/me
-Authorization: Bearer <jwt-token>
+- Get Current User Information
+
+### Workout
+
+- Create Workout
+- Update Workout
+- Delete Workout
+- View Workout List
+
+---
+
+# 🛠 Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Language | Java 17 |
+| Framework | Spring Boot 3 |
+| Security | Spring Security + JWT |
+| Database | MySQL 8 |
+| ORM | Spring Data JPA (Hibernate) |
+| Build Tool | Maven |
+| Container | Docker |
+| API | RESTful API |
+
+---
+
+# 📂 Project Structure
+
+```
+src
+├── main
+│   ├── java
+│   │   └── com.fitness.management
+│   │       ├── config
+│   │       ├── controller
+│   │       ├── dto
+│   │       ├── entity
+│   │       ├── repository
+│   │       ├── security
+│   │       ├── service
+│   │       └── util
+│   └── resources
 ```
 
-### Workouts
+---
 
-All workout endpoints require authentication:
+# 🏗 Architecture
 
-```http
-Authorization: Bearer <jwt-token>
+```
+Client
+    │
+    ▼
+Spring Security (JWT)
+    │
+    ▼
+Controller
+    │
+    ▼
+Service
+    │
+    ▼
+Repository
+    │
+    ▼
+MySQL
 ```
 
-#### Create Workout
+---
 
-```http
-POST /workouts
-Content-Type: application/json
-Authorization: Bearer <jwt-token>
-```
+# 🚀 Getting Started
 
-```json
-{
-  "date": "2026-07-02",
-  "type": "chest",
-  "exercises": [
-    {
-      "name": "Bench Press",
-      "sets": 4,
-      "reps": 8,
-      "weight": 80.0
-    },
-    {
-      "name": "Incline Dumbbell Press",
-      "sets": 3,
-      "reps": 10,
-      "weight": 24.0
-    }
-  ]
-}
-```
-
-#### Workout CRUD
-
-```http
-GET /workouts
-GET /workouts/{id}
-PUT /workouts/{id}
-DELETE /workouts/{id}
-```
-
-## Run Locally
-
-Clone the repository:
+## 1. Clone Repository
 
 ```bash
-git clone https://github.com/<your-username>/fitness-backend-system.git
-cd fitness-backend-system
+git clone https://github.com/hanyao-dev/fitness-backend-system.git
 ```
 
-Start MySQL with Docker Compose:
+---
+
+## 2. Start MySQL
 
 ```bash
 docker compose up -d
 ```
 
-Run tests:
+---
 
-```bash
-mvn test
-```
-
-Run the backend:
+## 3. Run Spring Boot
 
 ```bash
 mvn spring-boot:run
 ```
 
-The API starts on:
+---
 
-```text
-http://localhost:8080
+# 🔐 Authentication API
+
+## Register
+
+```
+POST /auth/register
 ```
 
-For production-like local usage, set a strong JWT secret:
+Example Request
 
-```powershell
-$env:JWT_SECRET="replace-with-a-long-random-secret-at-least-32-characters"
+```json
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "Password123"
+}
 ```
 
-## Testing
+---
 
-The test suite uses JUnit 5, Spring Boot Test, and H2 in MySQL compatibility mode.
+## Login
 
-Covered flows include:
-
-- User registration and JWT response
-- Duplicate username conflict handling
-- Protected profile access
-- Authenticated workout create, update, list, and delete flow
-
-Run the test suite:
-
-```bash
-mvn test
+```
+POST /auth/login
 ```
 
-## Roadmap
+Example Request
 
-### Completed
+```json
+{
+  "usernameOrEmail": "testuser",
+  "password": "Password123"
+}
+```
 
-- JWT Authentication
-- Spring Security
-- Workout CRUD
-- Docker Compose
-- Integration Testing
+Example Response
 
-### In Progress
+```json
+{
+  "token": "xxxxx",
+  "tokenType": "Bearer"
+}
+```
 
-- Swagger / OpenAPI
-- Validation Enhancement
-- API Documentation
+---
 
-### Planned
+# 📌 Current Progress
 
-- Refresh Token
-- Role-Based Authorization
-- Redis Cache
-- GitHub Actions CI
-- Cloud Deployment
-- Monitoring
-- Rate Limiting
+- ✅ User Authentication
+- ✅ JWT Authorization
+- ✅ Spring Security
+- ✅ MySQL Integration
+- ✅ Docker Support
+- ✅ RESTful API
+- ✅ Layered Architecture
 
-## Why This Project
+---
 
-This project was built to demonstrate backend development skills commonly expected in software engineering roles: API design, authentication, security, persistence, testing, environment setup, and clean project organization.
+# 📅 Roadmap
 
-It focuses on realistic backend concerns rather than only basic CRUD operations, making it suitable as a resume and portfolio project for Java backend development.
+## Version 1.1
 
-## Author
+- [ ] Swagger / OpenAPI
+- [ ] Global Exception Handler
+- [ ] Unified API Response
+- [ ] Validation Enhancement
 
-Han Yao
+## Version 1.2
+
+- [ ] Unit Test
+- [ ] Integration Test
+- [ ] GitHub Actions
+- [ ] Maven Wrapper
+
+## Version 2.0
+
+- [ ] Refresh Token
+- [ ] Role-Based Authorization
+- [ ] Redis Cache
+- [ ] Pagination
+- [ ] Search API
+
+---
+
+# 👨‍💻 Author
+
+**Han Yao**
+
+- GitHub: https://github.com/hanyao-dev
+
+---
+
+# ⭐ Why This Project?
+
+This project is built as a long-term backend engineering portfolio to demonstrate production-style Java backend development practices, including clean architecture, authentication, database design, containerization, and software engineering best practices.
